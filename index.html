@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DentalCare AI – Trợ lý chăm sóc răng miệng thông minh</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            dentalBlue: {
+              50: '#F0F7FF',
+              100: '#E0F2FE',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+            },
+            dentalTeal: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+    }
+    .bg-ice-gradient {
+      background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 100%);
+    }
+    /* Custom scrollbar for chat */
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Typing indicator animation */
+    .typing-dot {
+      animation: bounceDot 1.4s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+    /* Smooth SVG ring transition */
+    #timer-ring-circle {
+      transition: stroke-dashoffset 0.35s linear, stroke 0.3s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    /* Quadrant SVG highlight */
+    .dental-arch-quad {
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- ==================== STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-lg border-b border-sky-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0D9488] flex items-center justify-center text-white shadow-md shadow-sky-600/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5.5c-1.5-1.5-4.5-2-6.5-.5s-2 4.5-1 7c.8 2 1.5 5 2.5 7 .6 1.2 1.8 1 2.2-.2l1.3-4.3c.3-1 1.7-1 2 0l1.3 4.3c.4 1.2 1.6 1.4 2.2.2 1-2 1.7-5 2.5-7 1-2.5 1-5.5-1-7s-5-1-6.5.5Z"/>
+              <path d="M18.5 2.5v3M17 4h3" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-lg font-extrabold tracking-tight text-slate-900">DentalCare <span class="text-[#0284C7]">AI</span></span>
+            <p class="text-[11px] font-medium text-slate-500 hidden sm:block">Trợ lý chăm sóc răng miệng</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#hero" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#0284C7] hover:bg-[#F0F7FF] transition-colors">Tổng quan</a>
+          <a href="#age-groups" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#0284C7] hover:bg-[#F0F7FF] transition-colors">Theo độ tuổi</a>
+          <a href="#preventive-care" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#0284C7] hover:bg-[#F0F7FF] transition-colors">Chăm sóc dự phòng</a>
+          <a href="#warning-signs" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#0284C7] hover:bg-[#F0F7FF] transition-colors">Dấu hiệu cảnh báo</a>
+          <a href="#ai-assistant" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#0284C7] to-[#0D9488] hover:opacity-95 shadow-sm transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            Trợ lý AI
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Mở điều hướng" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-sky-50 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-sky-100 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+      <a href="#hero" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-[#F0F7FF] hover:text-[#0284C7]">Tổng quan</a>
+      <a href="#age-groups" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-[#F0F7FF] hover:text-[#0284C7]">Theo độ tuổi</a>
+      <a href="#preventive-care" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-[#F0F7FF] hover:text-[#0284C7]">Chăm sóc dự phòng</a>
+      <a href="#warning-signs" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-[#F0F7FF] hover:text-[#0284C7]">Dấu hiệu cảnh báo</a>
+      <a href="#ai-assistant" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-[#0284C7] to-[#0D9488] text-center mt-2">Hỏi Trợ lý AI ngay</a>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO SECTION (#hero) ==================== -->
+  <section id="hero" class="relative overflow-hidden bg-ice-gradient pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-sky-100">
+    <!-- Subtle Decorative Background Shapes -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-sky-200/35 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-36 -left-24 w-80 h-80 bg-teal-200/30 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column: Intro + Golden Rule 2-2-2 + CTAs -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sky-200 text-[#0284C7] text-xs sm:text-sm font-semibold shadow-sm mb-5">
+            <span class="w-2 h-2 rounded-full bg-[#0D9488] animate-pulse"></span>
+            Ứng dụng AI hướng dẫn vệ sinh & chăm sóc dự phòng
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight mb-5">
+            DentalCare AI – <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0284C7] to-[#0D9488]">Trợ lý chăm sóc răng miệng</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-7 max-w-2xl mx-auto lg:mx-0">
+            Đồng hành bảo vệ nụ cười khỏe mạnh cho cả gia đình với hướng dẫn vệ sinh chuẩn nha khoa theo từng độ tuổi, công cụ theo dõi chải răng thông minh và sàng lọc dấu hiệu cần đi khám cùng AI.
+          </p>
+
+          <!-- Golden Rule 2-2-2 Highlight Banner -->
+          <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-sky-100 shadow-sm mb-8 text-left">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#0284C7] text-white text-xs font-bold uppercase tracking-wider">Quy tắc vàng 2-2-2</span>
+              <span class="text-xs font-medium text-slate-500">Nền tảng nha khoa dự phòng</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+              <div class="p-2.5 rounded-xl bg-[#F0F7FF] border border-sky-100 text-center">
+                <p class="text-lg sm:text-xl font-extrabold text-[#0284C7]">2 Lần</p>
+                <p class="text-[11px] sm:text-xs font-medium text-slate-600 mt-0.5">Chải răng mỗi ngày (Sáng & Tối)</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-100 text-center">
+                <p class="text-lg sm:text-xl font-extrabold text-[#0D9488]">2 Phút</p>
+                <p class="text-[11px] sm:text-xs font-medium text-slate-600 mt-0.5">Mỗi lần chải đủ 4 vùng hàm</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#F0F7FF] border border-sky-100 text-center">
+                <p class="text-lg sm:text-xl font-extrabold text-[#0284C7]">2 Lần</p>
+                <p class="text-[11px] sm:text-xs font-medium text-slate-600 mt-0.5">Khám & lấy cao răng mỗi năm</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="#ai-assistant" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl text-base font-semibold text-white bg-gradient-to-r from-[#0284C7] to-[#0D9488] hover:opacity-95 shadow-lg shadow-sky-600/20 hover:shadow-xl transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              Hỏi Trợ lý AI ngay
+            </a>
+            <a href="#preventive-care" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl text-base font-semibold text-slate-700 bg-white hover:bg-sky-50/70 border border-slate-200 hover:border-sky-300 shadow-sm transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5 text-[#0D9488]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Đồng hồ chải răng 2 phút
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: High-Res Dental Image + Floating Cards -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-sky-900/10 border-4 border-white bg-sky-50 aspect-[4/3]">
+            <img
+              src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80"
+              alt="Tư vấn nha khoa hiện đại và nụ cười khỏe mạnh"
+              class="w-full h-full object-cover"
+              onerror="handleImageFallback(this, 'hero')"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+
+          <!-- Floating Card 1: Top Left -->
+          <div class="hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 shadow-xl border border-sky-100 absolute -top-5 -left-5 max-w-[240px]">
+            <div class="w-10 h-10 rounded-xl bg-teal-50 text-[#0D9488] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-slate-900">Quy tắc Vàng 2-2-2</p>
+              <p class="text-[11px] text-slate-500">Chuẩn hóa thói quen vệ sinh mỗi ngày</p>
+            </div>
+          </div>
+
+          <!-- Floating Card 2: Bottom Right -->
+          <div class="flex items-center gap-3 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 shadow-xl border border-sky-100 mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-4 sm:max-w-[290px]">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0D9488] text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                <p class="text-xs font-extrabold text-slate-900">Sàng lọc triệu chứng AI</p>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-0.5">Phân tầng 3 mức độ Xanh – Vàng – Đỏ & tư vấn trực tuyến 24/7.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. AGE GROUPS SECTION (#age-groups) ==================== -->
+  <section id="age-groups" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-[#F0F7FF] text-[#0284C7] border border-sky-200 text-xs font-bold uppercase tracking-wider mb-3">Phác đồ theo từng giai đoạn</span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-3">Chăm sóc răng miệng theo 4 nhóm độ tuổi</h2>
+      <p class="text-slate-600 text-sm sm:text-base">Chọn từng nhóm tuổi bên dưới để xem hình ảnh minh họa, trọng tâm bảo vệ răng – nướu và quy trình vệ sinh hằng ngày phù hợp nhất.</p>
+    </div>
+
+    <!-- 4 Visual Age Group Cards / Tabs with Thumbnails -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10" role="tablist">
+      <!-- Tab 1: 0-5 -->
+      <button type="button" data-age="baby" class="age-tab-btn group rounded-2xl border-2 border-[#0284C7] bg-[#F0F7FF] p-3 text-left transition-all shadow-md">
+        <div class="relative h-28 rounded-xl overflow-hidden mb-3 bg-sky-100">
+          <img
+            src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80"
+            alt="Chăm sóc răng miệng trẻ nhỏ 0-5 tuổi"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            onerror="handleImageFallback(this, 'baby')"
+          />
+          <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-lg bg-[#0284C7] text-white text-[11px] font-bold shadow">0–5 Tuổi</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-extrabold text-slate-900 text-sm sm:text-base">Trẻ nhỏ & Răng sữa</p>
+            <p class="text-xs text-slate-500 mt-0.5">Bảo vệ nướu & chống sâu răng sớm</p>
+          </div>
+          <span class="w-3 h-3 rounded-full bg-[#0284C7] tab-dot shrink-0"></span>
+        </div>
+      </button>
+
+      <!-- Tab 2: 6-17 -->
+      <button type="button" data-age="teen" class="age-tab-btn group rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 p-3 text-left transition-all">
+        <div class="relative h-28 rounded-xl overflow-hidden mb-3 bg-sky-100">
+          <img
+            src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80"
+            alt="Chăm sóc răng thiếu niên 6-17 tuổi"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            onerror="handleImageFallback(this, 'teen')"
+          />
+          <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-lg bg-slate-800/80 text-white text-[11px] font-bold shadow">6–17 Tuổi</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-extrabold text-slate-900 text-sm sm:text-base">Thiếu niên & Niềng răng</p>
+            <p class="text-xs text-slate-500 mt-0.5">Răng vĩnh viễn & chỉnh nha</p>
+          </div>
+          <span class="w-3 h-3 rounded-full bg-slate-200 tab-dot shrink-0"></span>
+        </div>
+      </button>
+
+      <!-- Tab 3: 18-59 -->
+      <button type="button" data-age="adult" class="age-tab-btn group rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 p-3 text-left transition-all">
+        <div class="relative h-28 rounded-xl overflow-hidden mb-3 bg-sky-100">
+          <img
+            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80"
+            alt="Chăm sóc răng người trưởng thành 18-59 tuổi"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            onerror="handleImageFallback(this, 'adult')"
+          />
+          <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-lg bg-slate-800/80 text-white text-[11px] font-bold shadow">18–59 Tuổi</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-extrabold text-slate-900 text-sm sm:text-base">Người trưởng thành</p>
+            <p class="text-xs text-slate-500 mt-0.5">Phòng viêm nha chu & răng khôn</p>
+          </div>
+          <span class="w-3 h-3 rounded-full bg-slate-200 tab-dot shrink-0"></span>
+        </div>
+      </button>
+
+      <!-- Tab 4: 60+ -->
+      <button type="button" data-age="senior" class="age-tab-btn group rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 p-3 text-left transition-all">
+        <div class="relative h-28 rounded-xl overflow-hidden mb-3 bg-sky-100">
+          <img
+            src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=800&q=80"
+            alt="Chăm sóc răng miệng người cao tuổi 60+ tuổi"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            onerror="handleImageFallback(this, 'senior')"
+          />
+          <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-lg bg-slate-800/80 text-white text-[11px] font-bold shadow">60+ Tuổi</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-extrabold text-slate-900 text-sm sm:text-base">Người cao tuổi</p>
+            <p class="text-xs text-slate-500 mt-0.5">Tụt nướu, khô miệng & răng giả</p>
+          </div>
+          <span class="w-3 h-3 rounded-full bg-slate-200 tab-dot shrink-0"></span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Detailed Selected Age Group Card -->
+    <div id="age-detail-panel" class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-sky-900/5 border border-sky-100 transition-all">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== 3. PREVENTIVE CARE & 2-MINUTE TIMER (#preventive-care) ==================== -->
+  <section id="preventive-care" class="py-16 sm:py-24 bg-[#F0F7FF] border-y border-sky-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-teal-100 text-[#0D9488] text-xs font-bold uppercase tracking-wider mb-3">Kỹ thuật & Thực hành chuẩn nha khoa</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-3">Vệ sinh 4 bước & Đồng hồ chải răng 2 phút</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Thực hiện đúng kỹ thuật 4 bước kết hợp đồng hồ đếm ngược 120 giây chia 4 vùng hàm giúp loại bỏ tối đa mảng bám vi khuẩn.</p>
+      </div>
+
+      <!-- 4 Visual Steps Cards with Medical SVG Illustrations -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <!-- Step 1 -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-sky-100 hover:shadow-md transition-all flex flex-col">
+          <div class="h-32 rounded-2xl bg-gradient-to-br from-sky-50 to-teal-50 border border-sky-100 mb-4 flex items-center justify-center relative overflow-hidden">
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#0284C7] text-white text-xs font-extrabold">Bước 01</span>
+            <!-- SVG Illustration: 45-degree Bass Technique -->
+            <svg class="w-24 h-24" viewBox="0 0 120 100" fill="none">
+              <path d="M25 32C25 22 45 22 45 32V52C45 58 38 62 35 62C32 62 25 58 25 52V32Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+              <path d="M48 32C48 22 68 22 68 32V52C68 58 61 62 58 62C55 62 48 58 48 52V32Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+              <path d="M18 30C35 24 58 24 76 30" stroke="#FB7185" stroke-width="5" stroke-linecap="round"/>
+              <!-- 45 deg brush -->
+              <g transform="rotate(-35 72 48)">
+                <rect x="64" y="42" width="44" height="7" rx="3.5" fill="#0D9488"/>
+                <rect x="64" y="34" width="20" height="8" rx="2" fill="#38BDF8"/>
+              </g>
+              <path d="M84 22A16 16 0 0 1 94 36" stroke="#0284C7" stroke-width="2" stroke-dasharray="3 3"/>
+              <text x="86" y="19" fill="#0284C7" font-size="10" font-weight="bold">45°</text>
+            </svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">Chải răng góc 45° Bass cải tiến</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Đặt lông bàn chải mềm nghiêng 45° hướng về viền nướu, rung nhẹ tại chỗ rồi hất dọc từ nướu xuống mặt nhai.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-sky-100 hover:shadow-md transition-all flex flex-col">
+          <div class="h-32 rounded-2xl bg-gradient-to-br from-teal-50 to-sky-50 border border-teal-100 mb-4 flex items-center justify-center relative overflow-hidden">
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#0D9488] text-white text-xs font-extrabold">Bước 02</span>
+            <!-- SVG Illustration: Dental Floss / Water Flosser -->
+            <svg class="w-24 h-24" viewBox="0 0 120 100" fill="none">
+              <path d="M32 28C32 18 52 18 52 28V54C52 62 45 66 42 66C39 66 32 62 32 54V28Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+              <path d="M68 28C68 18 88 18 88 28V54C88 62 81 66 78 66C75 66 68 62 68 54V28Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+              <!-- Floss thread -->
+              <path d="M60 12V78" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="4 2"/>
+              <circle cx="60" cy="45" r="5" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+              <path d="M52 78H68" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">Chỉ nha khoa / Tăm nước</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Làm sạch mảng bám vùng kẽ răng ít nhất 1 lần/ngày (tốt nhất vào buổi tối trước khi chải răng) thay cho tăm tre.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-sky-100 hover:shadow-md transition-all flex flex-col">
+          <div class="h-32 rounded-2xl bg-gradient-to-br from-sky-50 to-teal-50 border border-sky-100 mb-4 flex items-center justify-center relative overflow-hidden">
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#0284C7] text-white text-xs font-extrabold">Bước 03</span>
+            <!-- SVG Illustration: Tongue Scraper -->
+            <svg class="w-24 h-24" viewBox="0 0 120 100" fill="none">
+              <path d="M40 24C40 18 80 18 80 24V56C80 72 68 80 60 80C52 80 40 72 40 56V24Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="2"/>
+              <path d="M60 28V62" stroke="#BE123C" stroke-width="2" stroke-linecap="round"/>
+              <!-- Scraper arc -->
+              <path d="M36 44C46 50 74 50 84 44" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+              <path d="M60 66L55 60M60 66L65 60" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">Làm sạch bề mặt lưỡi</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Kéo nhẹ dụng cụ cạo lưỡi từ trong ra ngoài 3–5 lần để loại bỏ rêu lưỡi, vi khuẩn kỵ khí và ngăn ngừa hôi miệng.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-sky-100 hover:shadow-md transition-all flex flex-col">
+          <div class="h-32 rounded-2xl bg-gradient-to-br from-teal-50 to-sky-50 border border-teal-100 mb-4 flex items-center justify-center relative overflow-hidden">
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#0D9488] text-white text-xs font-extrabold">Bước 04</span>
+            <!-- SVG Illustration: Fluoride Protection -->
+            <svg class="w-24 h-24" viewBox="0 0 120 100" fill="none">
+              <path d="M60 16L86 27V48C86 66 74 79 60 85C46 79 34 66 34 48V27L60 16Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+              <path d="M51 49L57 55L70 41" stroke="#0D9488" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="56" y="34" fill="#0284C7" font-size="11" font-weight="bold">F-</text>
+            </svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">Súc miệng Fluoride đúng cách</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Chỉ nhổ bọt kem đánh răng và hạn chế súc lại quá nhiều nước ngay lập tức để hoạt chất Fluor tái khoáng bảo vệ men răng.</p>
+        </div>
+      </div>
+
+      <!-- 2-Minute Brushing Timer + 4-Quadrant Dental Arch & Nutrition Table -->
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left 6 Cols: Interactive 2-Minute Timer with SVG Ring & 4-Quadrant Dental Arch -->
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-sky-900/5 border border-sky-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl">Đồng hồ chải răng 2 phút</h3>
+                <p class="text-xs text-slate-500">120 giây • Tự động chuyển 4 vùng hàm (30 giây/vùng)</p>
+              </div>
+              <span id="timer-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Sẵn sàng</span>
+            </div>
+
+            <!-- SVG Circular Progress + Visual 4-Quadrant Jaw Map -->
+            <div class="grid sm:grid-cols-2 gap-5 items-center bg-gradient-to-br from-[#F0F7FF] to-teal-50/70 rounded-2xl p-5 border border-sky-100 mb-6">
+              <!-- Circular Countdown Ring -->
+              <div class="flex flex-col items-center justify-center">
+                <div class="relative w-40 h-40 flex items-center justify-center">
+                  <svg class="w-full h-full" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" stroke="#E2E8F0" stroke-width="8" fill="none" />
+                    <circle id="timer-ring-circle" cx="60" cy="60" r="52" stroke="#0284C7" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="326.72" stroke-dashoffset="0" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="timer-display" class="text-3xl font-extrabold text-slate-900 tabular-nums">02:00</span>
+                    <span id="timer-sub-sec" class="text-[11px] font-semibold text-[#0284C7] mt-0.5">4 vùng × 30s</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive SVG 4-Quadrant Dental Arch Diagram -->
+              <div class="flex flex-col items-center">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Sơ đồ cung hàm trực quan</p>
+                <svg class="w-40 h-40" viewBox="0 0 160 160" fill="none">
+                  <!-- Crosshair dividers -->
+                  <line x1="80" y1="12" x2="80" y2="148" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <line x1="12" y1="80" x2="148" y2="80" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 3" />
+
+                  <!-- Quad 0: Upper Right (Top-Left in viewer perspective) -->
+                  <path id="arch-quad-0" class="dental-arch-quad" d="M76 22C46 22 26 44 26 74H44C44 53 56 40 76 40V22Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" />
+                  <text x="45" y="54" fill="#334155" font-size="11" font-weight="bold">V1</text>
+
+                  <!-- Quad 1: Upper Left (Top-Right in viewer perspective) -->
+                  <path id="arch-quad-1" class="dental-arch-quad" d="M84 22C114 22 134 44 134 74H116C116 53 104 40 84 40V22Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" />
+                  <text x="103" y="54" fill="#334155" font-size="11" font-weight="bold">V2</text>
+
+                  <!-- Quad 2: Lower Left (Bottom-Right in viewer perspective) -->
+                  <path id="arch-quad-2" class="dental-arch-quad" d="M84 138C114 138 134 116 134 86H116C116 107 104 120 84 120V138Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" />
+                  <text x="103" y="114" fill="#334155" font-size="11" font-weight="bold">V3</text>
+
+                  <!-- Quad 3: Lower Right (Bottom-Left in viewer perspective) -->
+                  <path id="arch-quad-3" class="dental-arch-quad" d="M76 138C46 138 26 116 26 86H44C44 107 56 120 76 120V138Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" />
+                  <text x="45" y="114" fill="#334155" font-size="11" font-weight="bold">V4</text>
+                </svg>
+                <p id="timer-quadrant-label" class="text-xs font-bold text-center text-[#0284C7] mt-1">Nhấn "Bắt đầu" để chải Vùng 1</p>
+              </div>
+            </div>
+
+            <!-- 4 Quadrant Status Pills -->
+            <div class="grid grid-cols-2 gap-2.5 mb-6">
+              <div id="quad-0" class="quad-card p-3 rounded-xl border border-slate-200 bg-slate-50/70 transition-all">
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                  <span>Vùng 1 (0:00–0:30)</span>
+                  <span class="quad-time">30s</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">Hàm trên phải</p>
+              </div>
+              <div id="quad-1" class="quad-card p-3 rounded-xl border border-slate-200 bg-slate-50/70 transition-all">
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                  <span>Vùng 2 (0:30–1:00)</span>
+                  <span class="quad-time">30s</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">Hàm trên trái</p>
+              </div>
+              <div id="quad-2" class="quad-card p-3 rounded-xl border border-slate-200 bg-slate-50/70 transition-all">
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                  <span>Vùng 3 (1:00–1:30)</span>
+                  <span class="quad-time">30s</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">Hàm dưới trái</p>
+              </div>
+              <div id="quad-3" class="quad-card p-3 rounded-xl border border-slate-200 bg-slate-50/70 transition-all">
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                  <span>Vùng 4 (1:30–2:00)</span>
+                  <span class="quad-time">30s</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">Hàm dưới phải</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timer Control Buttons -->
+          <div class="grid grid-cols-3 gap-3">
+            <button id="timer-start-btn" type="button" class="py-3 px-4 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#0284C7] to-[#0D9488] hover:opacity-95 shadow-sm transition-all flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              Bắt đầu
+            </button>
+            <button id="timer-pause-btn" type="button" disabled class="py-3 px-4 rounded-xl font-semibold text-sm text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/></svg>
+              Tạm dừng
+            </button>
+            <button id="timer-reset-btn" type="button" class="py-3 px-4 rounded-xl font-semibold text-sm text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-all flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              Đặt lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 6 Cols: Golden Rule 2-2-2 & Enamel Nutrition Table -->
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-sky-900/5 border border-sky-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-[#F0F7FF] text-[#0284C7] flex items-center justify-center border border-sky-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl">Dinh dưỡng bảo vệ men răng & Quy tắc 2-2-2</h3>
+                <p class="text-xs text-slate-500">Cân bằng pH khoang miệng và tăng cường tái khoáng tự nhiên</p>
+              </div>
+            </div>
+
+            <!-- Nutrition Comparison Table -->
+            <div class="grid sm:grid-cols-2 gap-4 mb-5">
+              <!-- Foods to Eat -->
+              <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4">
+                <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm mb-3">
+                  <span class="w-6 h-6 rounded-full bg-[#10B981] text-white flex items-center justify-center text-xs">✓</span>
+                  Thực phẩm nên ăn
+                </div>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#10B981] font-bold mt-0.5">•</span>
+                    <span><strong>Sữa, phô mai & sữa chua không đường:</strong> Giàu Canxi và Casein giúp trung hòa axit và củng cố men răng.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#10B981] font-bold mt-0.5">•</span>
+                    <span><strong>Rau củ quả giòn (táo, cà rốt, cần tây):</strong> Kích thích tiết nước bọt làm sạch mảng bám cơ học.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#10B981] font-bold mt-0.5">•</span>
+                    <span><strong>Cá béo, trứng & các loại hạt:</strong> Cung cấp Phốt pho và Vitamin D tăng hấp thu khoáng chất.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#10B981] font-bold mt-0.5">•</span>
+                    <span><strong>Nước lọc & trà xanh không đường:</strong> Rửa trôi vụn thức ăn, bổ sung Fluor tự nhiên.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Foods to Limit -->
+              <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-4">
+                <div class="flex items-center gap-2 text-rose-800 font-bold text-sm mb-3">
+                  <span class="w-6 h-6 rounded-full bg-[#EF4444] text-white flex items-center justify-center text-xs">✕</span>
+                  Thực phẩm nên hạn chế
+                </div>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#EF4444] font-bold mt-0.5">•</span>
+                    <span><strong>Kẹo dẻo, bánh ngọt dính răng:</strong> Tạo môi trường axit tấn công men răng liên tục nhiều giờ.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#EF4444] font-bold mt-0.5">•</span>
+                    <span><strong>Nước ngọt có gas & nước tăng lực:</strong> Chứa cả đường và axit gây xói mòn men răng nhanh chóng.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#EF4444] font-bold mt-0.5">•</span>
+                    <span><strong>Trái cây quá chua (chanh, cam) ăn lẻ:</strong> Nên súc miệng nước lọc ngay và đợi 30 phút mới chải răng.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#EF4444] font-bold mt-0.5">•</span>
+                    <span><strong>Đá lạnh, xương cứng:</strong> Dễ gây nứt vi thể trên men răng hoặc mẻ vỡ miếng trám.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#F0F7FF] border border-sky-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-slate-700"><strong>Ghi nhớ Quy tắc 2-2-2:</strong> Chải răng <strong>2 lần/ngày</strong>, mỗi lần <strong>2 phút</strong> và khám nha khoa định kỳ <strong>2 lần/năm</strong> (mỗi 6 tháng).</p>
+            <button type="button" onclick="sendPresetQuestion('Hãy lập giúp tôi thực đơn và thói quen ăn uống trong ngày giúp tái khoáng hóa men răng và ngừa sâu răng hiệu quả.')" class="shrink-0 text-xs font-bold text-[#0284C7] hover:underline">Hỏi AI gợi ý thực đơn →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SYMPTOM SELF-ASSESSMENT & RED FLAGS (#warning-signs) ==================== -->
+  <section id="warning-signs" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">Nhận biết dấu hiệu cần đi khám</span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-3">Tự đánh giá triệu chứng & Cảnh báo khẩn cấp</h2>
+      <p class="text-slate-600 text-sm sm:text-base">Tích chọn các biểu hiện bạn đang gặp phải để hệ thống tự động phân loại theo 3 mức độ ưu tiên thăm khám và gợi ý hướng xử trí ban đầu.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left 7 Cols: Interactive Symptom Checklist + 3-Tier Triage Result -->
+      <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-sky-900/5 border border-sky-100">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-extrabold text-slate-900 text-lg">Bảng kiểm tra triệu chứng trực quan</h3>
+          <button id="clear-symptoms-btn" type="button" class="text-xs font-semibold text-slate-500 hover:text-[#0284C7]">Bỏ chọn tất cả</button>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mb-5">Bạn có thể chọn một hoặc nhiều triệu chứng đồng thời:</p>
+
+        <div id="symptom-checklist" class="grid sm:grid-cols-2 gap-3 mb-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Dynamic Triage Result Card (Green / Yellow / Red) -->
+        <div id="triage-result-box" class="rounded-2xl p-5 border-2 transition-all bg-slate-50 border-slate-200">
+          <div class="flex items-start gap-3.5">
+            <div id="triage-icon" class="w-11 h-11 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span id="triage-badge" class="px-3 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">Chưa chọn triệu chứng</span>
+              </div>
+              <h4 id="triage-title" class="font-extrabold text-slate-900 text-base mb-1">Chọn triệu chứng phía trên để xem phân loại</h4>
+              <p id="triage-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">Hệ thống sẽ phân tầng thành 3 mức: <strong>Mức Xanh</strong> (Chăm sóc tại nhà), <strong>Mức Vàng</strong> (Khám sớm trong 24–72h) hoặc <strong>Mức Đỏ</strong> (Cảnh báo khẩn cấp – Đi khám ngay).</p>
+
+              <div id="triage-first-aid" class="hidden mt-3 p-3 rounded-xl bg-white/80 border border-slate-200/80 text-xs text-slate-700"></div>
+
+              <div id="triage-ai-action" class="mt-4 hidden">
+                <button id="analyze-symptoms-ai-btn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#0284C7] to-[#0D9488] hover:opacity-95 shadow-sm transition-all inline-flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                  Phân tích triệu chứng này với DentalCare AI
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: 3-Level Summary + Red Flag Cards -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white rounded-3xl p-6 shadow-md border border-sky-100">
+          <h3 class="font-extrabold text-slate-900 text-lg mb-3 flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#EF4444] animate-ping"></span>
+            Cảnh báo Đỏ – Cần đi khám ngay
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">Không tự ý dùng thuốc kháng sinh hoặc đắp mẹo dân gian khi xuất hiện các dấu hiệu nguy hiểm sau:</p>
+
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200">
+              <p class="font-bold text-[#EF4444] text-sm">1. Sưng mặt, sưng má hoặc kèm theo sốt</p>
+              <p class="text-xs text-slate-600 mt-0.5">Nguy cơ nhiễm trùng lan tỏa vùng hàm mặt hoặc áp-xe răng cấp tính cần xử trí y tế khẩn cấp.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200">
+              <p class="font-bold text-[#EF4444] text-sm">2. Sưng lợi có túi mủ chảy dịch, hôi tanh</p>
+              <p class="text-xs text-slate-600 mt-0.5">Dấu hiệu hoại tử tủy hoặc áp-xe nha chu; tuyệt đối không tự chích nặn mủ tại nhà.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200">
+              <p class="font-bold text-[#EF4444] text-sm">3. Chấn thương gãy lớn hoặc rơi răng khỏi ổ</p>
+              <p class="text-xs text-slate-600 mt-0.5">Giữ răng vĩnh viễn rơi bằng thân răng, ngâm trong sữa tươi không đường và đến nha sĩ trong vòng 30–60 phút.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200">
+              <p class="font-bold text-amber-800 text-sm">4. Đau nhức âm ỉ > 2 ngày hoặc lỗ sâu đen</p>
+              <p class="text-xs text-slate-600 mt-0.5">Thuộc <strong>Mức Vàng</strong>: Cần đặt lịch khám trong 24–72h để hàn trám sớm, tránh sâu lan vào tủy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. AI ASSISTANT SECTION (#ai-assistant) ==================== -->
+  <section id="ai-assistant" class="py-16 sm:py-24 bg-gradient-to-b from-[#F0F7FF] to-white border-t border-sky-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-teal-100 text-[#0D9488] text-xs font-bold uppercase tracking-wider mb-3">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
+          Tư vấn Nha khoa Dự phòng Thông minh
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-2">Trợ lý AI DentalCare</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Đặt câu hỏi bất kỳ về vệ sinh răng miệng, chăm sóc theo độ tuổi hoặc triệu chứng để nhận hướng dẫn cấu trúc chuẩn y khoa.</p>
+      </div>
+
+      <!-- Main AI Chat Box -->
+      <div class="bg-white rounded-3xl shadow-2xl shadow-sky-900/10 border border-sky-100 overflow-hidden flex flex-col">
+        <!-- Header -->
+        <div class="px-5 py-4 bg-gradient-to-r from-[#0284C7] to-[#0D9488] text-white flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/25 shrink-0">
+              <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5.5c-1.5-1.5-4.5-2-6.5-.5s-2 4.5-1 7c.8 2 1.5 5 2.5 7 .6 1.2 1.8 1 2.2-.2l1.3-4.3c.3-1 1.7-1 2 0l1.3 4.3c.4 1.2 1.6 1.4 2.2.2 1-2 1.7-5 2.5-7 1-2.5 1-5.5-1-7s-5-1-6.5.5Z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+                DentalCare AI Assistant
+                <span id="ai-mode-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/20 text-white">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span> Sẵn sàng
+                </span>
+              </h3>
+              <p class="text-xs text-sky-100">Giáo dục sức khỏe răng miệng & Sàng lọc dự phòng</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="open-api-modal-btn" type="button" title="Cấu hình Gemini API Key khi triển khai lên Vercel/GitHub" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition-colors flex items-center gap-1.5">
+              <span>🔑 API Key (Vercel/Git)</span>
+            </button>
+
+            <button id="clear-chat-btn" type="button" title="Làm mới cuộc trò chuyện" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span class="hidden sm:inline">Cuộc trò chuyện mới</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Topic Suggestion Pills -->
+        <div class="px-4 sm:px-6 py-2.5 bg-sky-50/80 border-b border-sky-100 flex items-center gap-2 overflow-x-auto">
+          <span class="text-[11px] font-bold text-slate-500 shrink-0">Gợi ý nhanh:</span>
+          <button type="button" onclick="sendPresetQuestion('Xin chào, bạn có thể giúp gì cho sức khỏe răng miệng của tôi?')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-white hover:bg-sky-100 text-[#0284C7] border border-sky-200 transition-colors">👋 Chào hỏi & Tính năng</button>
+          <button type="button" onclick="sendPresetQuestion('Tôi bị đau nhức răng hàm dưới phía trong, có thể là mọc răng khôn không?')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-white hover:bg-sky-100 text-[#0284C7] border border-sky-200 transition-colors">🦷 Đau răng khôn</button>
+          <button type="button" onclick="sendPresetQuestion('Đánh răng hay bị chảy máu chân răng thì nên xử lý thế nào?')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-white hover:bg-sky-100 text-[#0284C7] border border-sky-200 transition-colors">🩸 Chảy máu chân răng</button>
+          <button type="button" onclick="sendPresetQuestion('Hướng dẫn vệ sinh răng miệng đúng cách cho người đang niềng răng mắc cài?')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-white hover:bg-sky-100 text-[#0284C7] border border-sky-200 transition-colors">✨ Chăm sóc niềng răng</button>
+          <button type="button" onclick="sendPresetQuestion('Răng tôi hay bị ê buốt khi uống nước đá lạnh thì phải làm sao?')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-white hover:bg-sky-100 text-[#0284C7] border border-sky-200 transition-colors">❄️ Răng ê buốt</button>
+        </div>
+
+        <!-- Chat Messages Window -->
+        <div id="chat-messages" class="p-4 sm:p-6 space-y-4 h-[440px] sm:h-[490px] overflow-y-auto chat-scroll bg-slate-50/60">
+          <!-- Initial Welcome Message -->
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0D9488] text-white flex items-center justify-center shrink-0 mt-1 shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <div class="bg-white border border-sky-100 rounded-2xl rounded-tl-none p-4 shadow-sm max-w-[90%] sm:max-w-[82%] text-sm text-slate-700 leading-relaxed">
+              <p class="font-bold text-[#0284C7] mb-1">Xin chào! Tôi là Trợ lý AI DentalCare.</p>
+              <p>Tôi sẵn sàng hỗ trợ bạn giải đáp mọi thắc mắc về vệ sinh răng miệng, chăm sóc dự phòng theo từng độ tuổi, dinh dưỡng bảo vệ men răng và phân tích dấu hiệu cần đi khám.</p>
+              <p class="mt-2 text-xs text-slate-500 italic">Lưu ý: Nội dung tư vấn phục vụ mục đích giáo dục sức khỏe, không thay thế chẩn đoán trực tiếp của bác sĩ nha khoa.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Form -->
+        <form id="chat-form" class="p-3 sm:p-4 bg-white border-t border-sky-100 flex items-end gap-2.5">
+          <div class="flex-1">
+            <textarea
+              id="chat-input"
+              rows="1"
+              placeholder="Nhập câu hỏi hoặc mô tả triệu chứng răng miệng của bạn..."
+              class="w-full resize-none rounded-2xl border border-slate-300 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-500/20 px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 outline-none max-h-32"
+            ></textarea>
+          </div>
+          <button
+            id="chat-submit-btn"
+            type="submit"
+            class="px-5 py-3 rounded-2xl font-semibold text-sm text-white bg-gradient-to-r from-[#0284C7] to-[#0D9488] hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm transition-all flex items-center gap-1.5 shrink-0"
+          >
+            <span>Gửi câu hỏi</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== API KEY CONFIGURATION MODAL ==================== -->
+  <div id="api-key-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sky-100">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#F0F7FF] text-[#0284C7] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+          </div>
+          <h4 class="font-extrabold text-slate-900 text-base">🔑 API Key (Vercel/Git)</h4>
+        </div>
+        <button id="close-api-modal-btn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+        Trong chế độ xem trước tại <strong>Canvas</strong>, hệ thống tự động kết nối Gemini AI mà không cần nhập khóa. Nếu bạn triển khai mã nguồn lên <strong>GitHub hoặc Vercel</strong>, hãy lấy khóa miễn phí tại <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" class="text-[#0284C7] font-semibold underline">aistudio.google.com</a> và dán vào bên dưới (khóa chỉ lưu cục bộ trên trình duyệt của bạn).
+      </p>
+
+      <div class="mb-4">
+        <label for="api-key-input" class="block text-xs font-bold text-slate-700 mb-1.5">Google AI Studio API Key (tùy chọn cho Vercel/Git)</label>
+        <input
+          id="api-key-input"
+          type="password"
+          placeholder="AIzaSy..."
+          class="w-full rounded-xl border border-slate-300 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-500/20 px-3.5 py-2.5 text-sm text-slate-800 outline-none"
+        />
+        <p id="api-key-status-msg" class="text-xs text-slate-500 mt-1.5"></p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="remove-api-key-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors mr-auto">
+          Xóa khóa đã lưu
+        </button>
+        <button id="cancel-api-modal-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">
+          Đóng
+        </button>
+        <button id="save-api-key-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#0284C7] to-[#0D9488] hover:opacity-95 shadow-sm transition-all">
+          Lưu cấu hình
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-300 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0D9488] text-white flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5.5c-1.5-1.5-4.5-2-6.5-.5s-2 4.5-1 7c.8 2 1.5 5 2.5 7 .6 1.2 1.8 1 2.2-.2l1.3-4.3c.3-1 1.7-1 2 0l1.3 4.3c.4 1.2 1.6 1.4 2.2.2 1-2 1.7-5 2.5-7 1-2.5 1-5.5-1-7s-5-1-6.5.5Z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-white font-bold text-base">DentalCare AI</span>
+            <p class="text-xs text-slate-400">Trợ lý chăm sóc răng miệng & Dự phòng thông minh</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-5 text-xs sm:text-sm text-slate-400">
+          <a href="#hero" class="hover:text-sky-400 transition-colors">Tổng quan</a>
+          <a href="#age-groups" class="hover:text-sky-400 transition-colors">Theo độ tuổi</a>
+          <a href="#preventive-care" class="hover:text-sky-400 transition-colors">Chăm sóc dự phòng</a>
+          <a href="#warning-signs" class="hover:text-sky-400 transition-colors">Dấu hiệu cảnh báo</a>
+          <a href="#ai-assistant" class="hover:text-sky-400 transition-colors">Trợ lý AI</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+        <p class="max-w-3xl leading-relaxed">
+          <strong class="text-slate-200">Miễn trừ trách nhiệm y khoa:</strong> Thông tin, công cụ phân tầng triệu chứng và câu trả lời từ DentalCare AI chỉ mang tính tham khảo giáo dục sức khỏe răng miệng; không thay thế cho việc khám lâm sàng, chẩn đoán hoặc điều trị trực tiếp của bác sĩ chuyên khoa Răng Hàm Mặt.
+        </p>
+        <p class="shrink-0 text-slate-500">© 2026 DentalCare AI</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    const apiKey = "AQ.Ab8RN6KcpPHD8Qyn_tVMMs1iFKxOFokleqQEACcl2e9N-0Z8xQ";
+
+    // ---------------------------------------------------------
+    // 1. IMAGE FALLBACK HANDLER & CLINICAL SVG GENERATOR
+    // ---------------------------------------------------------
+    function handleImageFallback(imgEl, type) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === 'true') return;
+      imgEl.dataset.fallbackApplied = 'true';
+
+      const labels = {
+        hero: 'Tư vấn Nha khoa Hiện đại • DentalCare AI',
+        baby: 'Chăm sóc Răng sữa 0–5 Tuổi',
+        teen: 'Thiếu niên & Niềng răng 6–17 Tuổi',
+        adult: 'Nha khoa Trưởng thành 18–59 Tuổi',
+        senior: 'Chăm sóc Răng miệng 60+ Tuổi'
+      };
+      const title = labels[type] || 'Chăm sóc Răng miệng Chuẩn Y khoa';
+
+      const svgMarkup = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E0F2FE"/>
+              <stop offset="100%" stop-color="#CCFBF1"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#bgGrad)"/>
+          <circle cx="400" cy="250" r="110" fill="#FFFFFF" opacity="0.9"/>
+          <path d="M400 185c-24-24-72-32-104-8s-32 72-16 112c13 32 24 80 40 112 10 19 29 16 35-3l21-69c5-16 27-16 32 0l21 69c6 19 25 22 35 3 16-32 27-80 40-112 16-40 16-88-16-112s-80-16-104 8Z" fill="#0284C7" opacity="0.9"/>
+          <text x="400" y="470" text-anchor="middle" font-family="Inter, sans-serif" font-size="26" font-weight="700" fill="#0F172A">${title}</text>
+          <text x="400" y="510" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" fill="#0369A1">DentalCare AI – Minh họa Y khoa</text>
+        </svg>
+      `;
+      imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup.trim());
+    }
+
+    // ---------------------------------------------------------
+    // 2. MOBILE NAVIGATION MENU
+    // ---------------------------------------------------------
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        menuIconOpen.classList.toggle('hidden', isHidden);
+        menuIconClose.classList.toggle('hidden', !isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+        });
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 3. AGE GROUPS INTERACTIVE DATA & RENDERER
+    // ---------------------------------------------------------
+    const AGE_GROUPS_DATA = {
+      baby: {
+        badge: 'Giai đoạn 0–5 Tuổi',
+        title: 'Trẻ nhỏ & Bảo vệ bộ răng sữa đầu đời',
+        subtitle: 'Răng sữa có lớp men mỏng hơn răng vĩnh viễn 50%, đóng vai trò giữ chỗ và định hướng mọc răng chuẩn xác.',
+        image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80',
+        fallbackType: 'baby',
+        focus: [
+          'Phòng ngừa sâu răng sớm do bú bình đêm và ăn vặt đồ ngọt.',
+          'Tập thói quen vệ sinh nướu và chải răng nhẹ nhàng ngay từ chiếc răng sữa đầu tiên.',
+          'Khám nha khoa làm quen định kỳ mỗi 6 tháng từ mốc 1 tuổi.'
+        ],
+        routine: [
+          '0–12 tháng: Lau sạch nướu bằng gạc mềm thấm nước muối sinh lý sau mỗi cữ bú.',
+          '1–3 tuổi: Chải răng 2 lần/ngày bằng bàn chải lông siêu mềm với lượng kem Fluor cỡ 1 hạt gạo.',
+          '3–5 tuổi: Tăng lượng kem Fluor lên cỡ 1 hạt đậu nhỏ; cha mẹ trực tiếp chải giúp trẻ mỗi tối.'
+        ],
+        note: 'Tuyệt đối không cho trẻ ngậm bình sữa hoặc nước trái cây khi ngủ; nhổ bỏ bọt kem sau khi chải.',
+        prompt: 'Tôi đang chăm sóc răng miệng cho bé trong độ tuổi 0–5 tuổi. Hãy hướng dẫn chi tiết cách chọn bàn chải, lượng kem đánh răng có Fluor an toàn và cách phòng ngừa sâu răng sữa cho bé?'
+      },
+      teen: {
+        badge: 'Giai đoạn 6–17 Tuổi',
+        title: 'Thiếu niên, Thay răng vĩnh viễn & Niềng răng',
+        subtitle: 'Giai đoạn mọc răng hàm lớn số 6, thay toàn bộ răng sữa và thường thực hiện chỉnh nha mắc cài/khay trong suốt.',
+        image: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1000&q=80',
+        fallbackType: 'teen',
+        focus: [
+          'Bảo vệ răng hàm vĩnh viễn số 6 và số 7 mới mọc (rất dễ sâu mặt nhai).',
+          'Kiểm soát mảng bám quanh mắc cài chỉnh nha, phòng ngừa đốm trắng mất khoáng men răng.',
+          'Theo dõi khớp cắn và hướng mọc răng vĩnh viễn.'
+        ],
+        routine: [
+          'Chải răng 2–3 lần/ngày bằng kem Fluor 1000–1450 ppm; nếu niềng răng cần dùng bàn chải rãnh chữ V + bàn chải kẽ.',
+          'Dùng chỉ nha khoa hoặc máy tăm nước làm sạch kẽ răng và vùng dưới dây cung mỗi tối.',
+          'Cân nhắc trám bít hố rãnh (Sealant) cho các răng hàm lớn vĩnh viễn mới mọc.'
+        ],
+        note: 'Nếu đang đeo niềng răng, luôn mang theo sáp nha khoa để bọc đầu dây cung sắc nhọn và tránh cắn đồ quá cứng.',
+        prompt: 'Những lưu ý quan trọng khi chăm sóc răng miệng cho thiếu niên (6–17 tuổi), đặc biệt khi thay răng vĩnh viễn và đeo niềng răng mắc cài?'
+      },
+      adult: {
+        badge: 'Giai đoạn 18–59 Tuổi',
+        title: 'Người trưởng thành: Phòng viêm nha chu & Răng khôn',
+        subtitle: 'Áp lực công việc, cà phê/trà, cao răng tích tụ và biến chứng mọc răng khôn là những vấn đề phổ biến nhất.',
+        image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80',
+        fallbackType: 'adult',
+        focus: [
+          'Ngăn ngừa cao răng và viêm nướu tiến triển thành viêm nha chu tiêu xương ổ răng.',
+          'Theo dõi răng khôn (răng số 8) mọc lệch, mọc ngầm gây viêm lợi trùm hoặc sâu răng số 7 kế cận.',
+          'Giảm mòn cổ chân răng và ê buốt do chải răng sai kỹ thuật hoặc nghiến răng.'
+        ],
+        routine: [
+          'Tuân thủ Quy tắc 2-2-2: Chải răng 2 lần/ngày, mỗi lần 2 phút theo góc 45° Bass cải tiến.',
+          'Dùng chỉ nha khoa hoặc tăm nước 1 lần/ngày vào buổi tối trước khi chải răng.',
+          'Lấy cao răng và kiểm tra tổng quát định kỳ mỗi 6 tháng/lần.'
+        ],
+        note: 'Không dùng tăm tre xỉa răng gây thưa kẽ và tụt lợi; hạn chế hút thuốc lá để bảo vệ mô nha chu.',
+        prompt: 'Tôi ở độ tuổi trưởng thành (18–59 tuổi), hãy tư vấn quy trình phòng ngừa cao răng, viêm nha chu và cách nhận biết răng khôn mọc lệch cần xử lý?'
+      },
+      senior: {
+        badge: 'Giai đoạn 60+ Tuổi',
+        title: 'Người cao tuổi: Bảo tồn răng thật & Phục hình',
+        subtitle: 'Tụt nướu sinh lý, lộ cổ chân răng và giảm tiết nước bọt (khô miệng) làm tăng nguy cơ sâu chân răng.',
+        image: 'https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=1000&q=80',
+        fallbackType: 'senior',
+        focus: [
+          'Phòng ngừa sâu cổ chân răng ở vùng nướu bị tụt và kiểm soát tình trạng khô miệng.',
+          'Chăm sóc đúng cách cầu răng sứ, trụ Implant hoặc hàm giả tháo lắp.',
+          'Tầm soát sớm các tổn thương niêm mạc miệng kéo dài.'
+        ],
+        routine: [
+          'Dùng bàn chải lông siêu mềm và bàn chải kẽ làm sạch nhẹ nhàng vùng cổ chân răng và gầm cầu răng.',
+          'Tháo hàm giả vào ban đêm, chải sạch bằng bàn chải riêng và ngâm trong dung dịch vệ sinh chuyên dụng.',
+          'Uống từng ngụm nước lọc thường xuyên và dùng nước súc miệng dưỡng ẩm không cồn.'
+        ],
+        note: 'Nếu xuất hiện vết loét miệng, mảng trắng hoặc mảng đỏ không lành sau 2 tuần, cần đi khám chuyên khoa ngay.',
+        prompt: 'Hãy hướng dẫn cách chăm sóc răng miệng cho người cao tuổi (60+ tuổi) bị tụt nướu, khô miệng và đang sử dụng hàm giả tháo lắp/cầu răng?'
+      }
+    };
+
+    const ageDetailPanel = document.getElementById('age-detail-panel');
+    const ageTabBtns = document.querySelectorAll('.age-tab-btn');
+
+    function renderAgeGroupDetail(ageKey) {
+      const data = AGE_GROUPS_DATA[ageKey];
+      if (!data || !ageDetailPanel) return;
+
+      ageDetailPanel.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-7 items-center">
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden border border-sky-100 shadow-md aspect-[4/3] bg-sky-50">
+              <img src="${data.image}" alt="${data.title}" class="w-full h-full object-cover" onerror="handleImageFallback(this, '${data.fallbackType}')" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-[#0284C7] text-white text-xs font-extrabold shadow">${data.badge}</span>
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${data.title}</h3>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">${data.subtitle}</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-[#F0F7FF] border border-sky-100">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#0284C7] mb-2">Trọng tâm bảo vệ</p>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                  ${data.focus.map(item => `<li class="flex items-start gap-2"><span class="text-[#0284C7] font-bold">•</span><span>${item}</span></li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-100">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#0D9488] mb-2">Quy trình hằng ngày</p>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                  ${data.routine.map(item => `<li class="flex items-start gap-2"><span class="text-[#0D9488] font-bold">✓</span><span>${item}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs sm:text-sm text-amber-900">
+              <strong>Lưu ý chuyên khoa:</strong> ${data.note}
+            </div>
+
+            <div class="pt-1">
+              <button type="button" onclick="sendPresetQuestion('${data.prompt.replace(/'/g, "\\'")}')" class="w-full sm:w-auto px-5 py-3 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-[#0284C7] to-[#0D9488] hover:opacity-95 shadow-md transition-all inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                Hỏi AI chuyên sâu về nhóm ${data.badge}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    ageTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedAge = btn.dataset.age;
+        ageTabBtns.forEach(b => {
+          b.classList.remove('border-[#0284C7]', 'bg-[#F0F7FF]', 'shadow-md');
+          b.classList.add('border-slate-200', 'bg-white');
+          const dot = b.querySelector('.tab-dot');
+          if (dot) {
+            dot.classList.remove('bg-[#0284C7]');
+            dot.classList.add('bg-slate-200');
+          }
+        });
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-[#0284C7]', 'bg-[#F0F7FF]', 'shadow-md');
+        const activeDot = btn.querySelector('.tab-dot');
+        if (activeDot) {
+          activeDot.classList.remove('bg-slate-200');
+          activeDot.classList.add('bg-[#0284C7]');
+        }
+        renderAgeGroupDetail(selectedAge);
+      });
+    });
+
+    renderAgeGroupDetail('baby');
+
+    // ---------------------------------------------------------
+    // 4. 2-MINUTE (120S) BRUSHING TIMER + 4 QUADRANTS & AUDIO
+    // ---------------------------------------------------------
+    const TOTAL_SECONDS = 120;
+    const RING_CIRCUMFERENCE = 326.72;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let lastQuadrantIndex = -1;
+
+    const timerDisplay = document.getElementById('timer-display');
+    const timerSubSec = document.getElementById('timer-sub-sec');
+    const timerRingCircle = document.getElementById('timer-ring-circle');
+    const timerStatusBadge = document.getElementById('timer-status-badge');
+    const timerQuadrantLabel = document.getElementById('timer-quadrant-label');
+    const timerStartBtn = document.getElementById('timer-start-btn');
+    const timerPauseBtn = document.getElementById('timer-pause-btn');
+    const timerResetBtn = document.getElementById('timer-reset-btn');
+
+    const QUADRANT_NAMES = [
+      'Vùng 1: Hàm trên bên phải (30s)',
+      'Vùng 2: Hàm trên bên trái (30s)',
+      'Vùng 3: Hàm dưới bên trái (30s)',
+      'Vùng 4: Hàm dưới bên phải (30s)'
+    ];
+
+    function playGentleChime(isComplete = false) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = isComplete ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.12 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.12);
+          osc.stop(ctx.currentTime + idx * 0.12 + 0.36);
+        });
+      } catch (e) {
+        // Audio context blocked or unsupported
+      }
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const progressRatio = remainingSeconds / TOTAL_SECONDS;
+      const offset = RING_CIRCUMFERENCE * (1 - progressRatio);
+      timerRingCircle.style.strokeDashoffset = offset.toFixed(2);
+
+      const elapsed = TOTAL_SECONDS - remainingSeconds;
+      const activeQuad = remainingSeconds === 0 ? 3 : Math.min(3, Math.floor(elapsed / 30));
+      const quadRemaining = remainingSeconds === 0 ? 0 : 30 - (elapsed % 30);
+
+      if (timerInterval && activeQuad !== lastQuadrantIndex) {
+        if (lastQuadrantIndex !== -1) playGentleChime(false);
+        lastQuadrantIndex = activeQuad;
+      }
+
+      if (remainingSeconds === TOTAL_SECONDS && !timerInterval) {
+        timerQuadrantLabel.textContent = 'Nhấn "Bắt đầu" để chải Vùng 1';
+        timerSubSec.textContent = '4 vùng × 30s';
+      } else if (remainingSeconds === 0) {
+        timerQuadrantLabel.textContent = 'Hoàn thành xuất sắc 2 phút!';
+        timerSubSec.textContent = 'Sạch mảng bám';
+      } else {
+        timerQuadrantLabel.textContent = QUADRANT_NAMES[activeQuad];
+        timerSubSec.textContent = `Còn ${quadRemaining}s vùng này`;
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const card = document.getElementById(`quad-${i}`);
+        const arch = document.getElementById(`arch-quad-${i}`);
+        const isCurrent = (timerInterval || remainingSeconds < TOTAL_SECONDS) && remainingSeconds > 0 && i === activeQuad;
+        const isDone = remainingSeconds === 0 || (remainingSeconds < TOTAL_SECONDS && i < activeQuad);
+
+        if (card) {
+          card.classList.remove('border-[#0284C7]', 'bg-[#F0F7FF]', 'ring-2', 'ring-sky-500/20', 'border-emerald-300', 'bg-emerald-50/70', 'border-slate-200', 'bg-slate-50/70');
+          if (isCurrent) {
+            card.classList.add('border-[#0284C7]', 'bg-[#F0F7FF]', 'ring-2', 'ring-sky-500/20');
+          } else if (isDone) {
+            card.classList.add('border-emerald-300', 'bg-emerald-50/70');
+          } else {
+            card.classList.add('border-slate-200', 'bg-slate-50/70');
+          }
+        }
+
+        if (arch) {
+          if (isCurrent) {
+            arch.setAttribute('fill', '#0284C7');
+            arch.setAttribute('stroke', '#0369A1');
+          } else if (isDone) {
+            arch.setAttribute('fill', '#10B981');
+            arch.setAttribute('stroke', '#059669');
+          } else {
+            arch.setAttribute('fill', '#E2E8F0');
+            arch.setAttribute('stroke', '#94A3B8');
+          }
+        }
+      }
+    }
+
+    timerStartBtn.addEventListener('click', () => {
+      if (timerInterval) return;
+      if (remainingSeconds === 0) {
+        remainingSeconds = TOTAL_SECONDS;
+        lastQuadrantIndex = -1;
+      }
+      timerStatusBadge.textContent = 'Đang chải răng';
+      timerStatusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-[#0284C7]';
+      timerStartBtn.disabled = true;
+      timerPauseBtn.disabled = false;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerStatusBadge.textContent = 'Hoàn thành ✓';
+          timerStatusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
+          timerStartBtn.disabled = false;
+          timerPauseBtn.disabled = true;
+          playGentleChime(true);
+        }
+        updateTimerUI();
+      }, 1000);
+    });
+
+    timerPauseBtn.addEventListener('click', () => {
+      if (!timerInterval) return;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerStatusBadge.textContent = 'Tạm dừng';
+      timerStatusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+      timerStartBtn.disabled = false;
+      timerPauseBtn.disabled = true;
+    });
+
+    timerResetBtn.addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      remainingSeconds = TOTAL_SECONDS;
+      lastQuadrantIndex = -1;
+      timerStatusBadge.textContent = 'Sẵn sàng';
+      timerStatusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+      timerStartBtn.disabled = false;
+      timerPauseBtn.disabled = true;
+      updateTimerUI();
+    });
+
+    updateTimerUI();
+
+    // ---------------------------------------------------------
+    // 5. SYMPTOM CHECKLIST & 3-LEVEL TRIAGE ENGINE
+    // ---------------------------------------------------------
+    const SYMPTOMS_LIST = [
+      { id: 'plaque', label: 'Mảng bám vàng, cao răng nhiều', level: 'green' },
+      { id: 'halitosis', label: 'Hơi thở có mùi nhẹ vào buổi sáng', level: 'green' },
+      { id: 'sensitivity', label: 'Ê buốt thoáng qua khi uống nước lạnh', level: 'green' },
+      { id: 'bleeding', label: 'Chảy máu chân răng khi chải răng', level: 'yellow' },
+      { id: 'cavity', label: 'Có lỗ sâu đen hoặc mẻ miếng trám', level: 'yellow' },
+      { id: 'ache2days', label: 'Đau nhức răng âm ỉ kéo dài > 2 ngày', level: 'yellow' },
+      { id: 'ulcer2w', label: 'Vết loét miệng trên 2 tuần chưa lành', level: 'red' },
+      { id: 'pus', label: 'Sưng nướu có túi mủ chảy dịch hôi', level: 'red' },
+      { id: 'swelling', label: 'Sưng mặt, sưng má hoặc kèm theo sốt', level: 'red' },
+      { id: 'trauma', label: 'Chấn thương gãy lớn hoặc rơi răng', level: 'red' }
+    ];
+
+    const symptomChecklistEl = document.getElementById('symptom-checklist');
+    const clearSymptomsBtn = document.getElementById('clear-symptoms-btn');
+    const triageResultBox = document.getElementById('triage-result-box');
+    const triageIcon = document.getElementById('triage-icon');
+    const triageBadge = document.getElementById('triage-badge');
+    const triageTitle = document.getElementById('triage-title');
+    const triageDesc = document.getElementById('triage-desc');
+    const triageFirstAid = document.getElementById('triage-first-aid');
+    const triageAiAction = document.getElementById('triage-ai-action');
+    const analyzeSymptomsAiBtn = document.getElementById('analyze-symptoms-ai-btn');
+
+    let selectedSymptomIds = new Set();
+
+    function renderSymptomCheckboxes() {
+      if (!symptomChecklistEl) return;
+      symptomChecklistEl.innerHTML = SYMPTOMS_LIST.map(s => {
+        const checked = selectedSymptomIds.has(s.id);
+        return `
+          <label class="cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl border transition-all ${checked ? 'border-[#0284C7] bg-[#F0F7FF] shadow-sm' : 'border-slate-200 bg-slate-50/50 hover:border-sky-300'}">
+            <input type="checkbox" value="${s.id}" ${checked ? 'checked' : ''} class="symptom-checkbox w-4 h-4 rounded text-[#0284C7] focus:ring-sky-500" />
+            <span class="text-xs sm:text-sm font-medium text-slate-800">${s.label}</span>
+          </label>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.symptom-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          if (e.target.checked) selectedSymptomIds.add(e.target.value);
+          else selectedSymptomIds.delete(e.target.value);
+          renderSymptomCheckboxes();
+          updateTriageEvaluation();
+        });
+      });
+    }
+
+    function updateTriageEvaluation() {
+      const selectedItems = SYMPTOMS_LIST.filter(s => selectedSymptomIds.has(s.id));
+      if (selectedItems.length === 0) {
+        triageResultBox.className = 'rounded-2xl p-5 border-2 transition-all bg-slate-50 border-slate-200';
+        triageIcon.className = 'w-11 h-11 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 mt-0.5';
+        triageBadge.className = 'px-3 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700';
+        triageBadge.textContent = 'Chưa chọn triệu chứng';
+        triageTitle.textContent = 'Chọn triệu chứng phía trên để xem phân loại';
+        triageDesc.innerHTML = 'Hệ thống sẽ phân tầng thành 3 mức: <strong>Mức Xanh</strong> (Chăm sóc tại nhà), <strong>Mức Vàng</strong> (Khám sớm trong 24–72h) hoặc <strong>Mức Đỏ</strong> (Cảnh báo khẩn cấp – Đi khám ngay).';
+        triageFirstAid.classList.add('hidden');
+        triageAiAction.classList.add('hidden');
+        return;
+      }
+
+      let highestLevel = 'green';
+      if (selectedItems.some(i => i.level === 'red')) highestLevel = 'red';
+      else if (selectedItems.some(i => i.level === 'yellow')) highestLevel = 'yellow';
+
+      triageFirstAid.classList.remove('hidden');
+      triageAiAction.classList.remove('hidden');
+
+      if (highestLevel === 'red') {
+        triageResultBox.className = 'rounded-2xl p-5 border-2 transition-all bg-rose-50/90 border-rose-300';
+        triageIcon.className = 'w-11 h-11 rounded-xl bg-[#EF4444] text-white flex items-center justify-center shrink-0 mt-0.5';
+        triageBadge.className = 'px-3 py-0.5 rounded-full text-xs font-bold bg-[#EF4444] text-white';
+        triageBadge.textContent = 'MỨC ĐỎ • CẤP CỨU NHA KHOA';
+        triageTitle.textContent = 'Cảnh báo khẩn cấp – Cần đến cơ sở nha khoa/y tế ngay lập tức';
+        triageDesc.textContent = 'Các triệu chứng bạn chọn có nguy cơ nhiễm trùng cấp tính, áp-xe lan tỏa hoặc tổn thương cần can thiệp chuyên khoa ngay.';
+        triageFirstAid.innerHTML = '<strong>Xử trí ban đầu an toàn:</strong> Giữ bình tĩnh, súc miệng nhẹ bằng nước muối sinh lý 0.9%, chườm lạnh ngoài má nếu sưng đau. Tuyệt đối không tự ý uống kháng sinh hoặc chích nặn mủ.';
+      } else if (highestLevel === 'yellow') {
+        triageResultBox.className = 'rounded-2xl p-5 border-2 transition-all bg-amber-50/90 border-amber-300';
+        triageIcon.className = 'w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5';
+        triageBadge.className = 'px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white';
+        triageBadge.textContent = 'MỨC VÀNG • KHÁM SỚM 24–48 GIỜ';
+        triageTitle.textContent = 'Nên đặt lịch khám nha khoa trong vòng 24–48 giờ tới';
+        triageDesc.textContent = 'Đây là dấu hiệu bệnh lý răng – nướu đang tiến triển (viêm nướu, sâu răng hoặc viêm tủy sớm), cần bác sĩ thăm khám để điều trị bảo tồn.';
+        triageFirstAid.innerHTML = '<strong>Chăm sóc tạm thời:</strong> Chải răng nhẹ bằng bàn chải lông mềm, dùng chỉ nha khoa loại bỏ thức ăn kẹt, súc miệng nước muối sinh lý ấm và tránh nhai đồ cứng/quá nóng lạnh.';
+      } else {
+        triageResultBox.className = 'rounded-2xl p-5 border-2 transition-all bg-emerald-50/90 border-emerald-300';
+        triageIcon.className = 'w-11 h-11 rounded-xl bg-[#10B981] text-white flex items-center justify-center shrink-0 mt-0.5';
+        triageBadge.className = 'px-3 py-0.5 rounded-full text-xs font-bold bg-[#10B981] text-white';
+        triageBadge.textContent = 'MỨC XANH • THEO DÕI & CHĂM SÓC TẠI NHÀ';
+        triageTitle.textContent = 'Có thể theo dõi và cải thiện vệ sinh tại nhà kết hợp khám định kỳ';
+        triageDesc.textContent = 'Triệu chứng hiện ở mức độ nhẹ, thường liên quan đến mảng bám cao răng hoặc nhạy cảm ngà răng.';
+        triageFirstAid.innerHTML = '<strong>Gợi ý chăm sóc:</strong> Chải răng đủ 2 phút với kem Fluor hoặc kem chống ê buốt, kết hợp chỉ nha khoa và cạo lưỡi mỗi ngày. Đặt lịch lấy cao răng định kỳ 6 tháng/lần.';
+      }
+    }
+
+    if (clearSymptomsBtn) {
+      clearSymptomsBtn.addEventListener('click', () => {
+        selectedSymptomIds.clear();
+        renderSymptomCheckboxes();
+        updateTriageEvaluation();
+      });
+    }
+
+    if (analyzeSymptomsAiBtn) {
+      analyzeSymptomsAiBtn.addEventListener('click', () => {
+        const selectedItems = SYMPTOMS_LIST.filter(s => selectedSymptomIds.has(s.id));
+        if (selectedItems.length === 0) return;
+        const labels = selectedItems.map(i => i.label).join('; ');
+        const levelText = triageBadge.textContent;
+        const query = `Tôi vừa tự kiểm tra triệu chứng trên hệ thống với phân loại [${levelText}]. Các triệu chứng hiện tại của tôi gồm: ${labels}. Nhờ Trợ lý AI phân tích nguyên nhân có thể, hướng dẫn chăm sóc tại nhà an toàn và dấu hiệu cần đi khám gấp.`;
+        sendPresetQuestion(query);
+      });
+    }
+
+    renderSymptomCheckboxes();
+
+    // ---------------------------------------------------------
+    // 6. SMART MULTI-TURN GEMINI AI ASSISTANT
+    // ---------------------------------------------------------
+    const chatMessages = document.getElementById('chat-messages');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatSubmitBtn = document.getElementById('chat-submit-btn');
+    const clearChatBtn = document.getElementById('clear-chat-btn');
+    const aiModeBadge = document.getElementById('ai-mode-badge');
+
+    const apiKeyModal = document.getElementById('api-key-modal');
+    const openApiModalBtn = document.getElementById('open-api-modal-btn');
+    const closeApiModalBtn = document.getElementById('close-api-modal-btn');
+    const cancelApiModalBtn = document.getElementById('cancel-api-modal-btn');
+    const saveApiKeyBtn = document.getElementById('save-api-key-btn');
+    const removeApiKeyBtn = document.getElementById('remove-api-key-btn');
+    const apiKeyInput = document.getElementById('api-key-input');
+    const apiKeyStatusMsg = document.getElementById('api-key-status-msg');
+
+    const API_KEY_STORAGE_KEY = 'dentalcare_gemini_key';
+
+    function getActiveApiKey() {
+      try {
+        const storedKey = localStorage.getItem(API_KEY_STORAGE_KEY);
+        if (storedKey && storedKey.trim() !== '') {
+          return apiKey || storedKey.trim();
+        }
+      } catch (e) {}
+      return apiKey || '';
+    }
+
+    function openApiModal() {
+      try {
+        const saved = localStorage.getItem(API_KEY_STORAGE_KEY) || '';
+        apiKeyInput.value = saved;
+        apiKeyStatusMsg.textContent = saved
+          ? 'Đang lưu API Key cá nhân trong trình duyệt (dùng cho Vercel/Git).'
+          : 'Chưa có khóa cá nhân (trong Canvas hệ thống tự động cấp quyền AI).';
+        apiKeyStatusMsg.className = 'text-xs text-slate-500 mt-1.5';
+      } catch (e) {
+        apiKeyInput.value = '';
+      }
+      apiKeyModal.classList.remove('hidden');
+      apiKeyModal.classList.add('flex');
+    }
+
+    function closeApiModal() {
+      apiKeyModal.classList.add('hidden');
+      apiKeyModal.classList.remove('flex');
+    }
+
+    openApiModalBtn.addEventListener('click', openApiModal);
+    closeApiModalBtn.addEventListener('click', closeApiModal);
+    cancelApiModalBtn.addEventListener('click', closeApiModal);
+    apiKeyModal.addEventListener('click', (e) => {
+      if (e.target === apiKeyModal) closeApiModal();
+    });
+
+    saveApiKeyBtn.addEventListener('click', () => {
+      const val = apiKeyInput.value.trim();
+      try {
+        if (val) {
+          localStorage.setItem(API_KEY_STORAGE_KEY, val);
+          apiKeyStatusMsg.textContent = 'Đã lưu API Key thành công!';
+          apiKeyStatusMsg.className = 'text-xs text-emerald-600 font-semibold mt-1.5';
+          setTimeout(closeApiModal, 500);
+        } else {
+          localStorage.removeItem(API_KEY_STORAGE_KEY);
+          closeApiModal();
+        }
+      } catch (e) {
+        closeApiModal();
+      }
+    });
+
+    removeApiKeyBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(API_KEY_STORAGE_KEY);
+      } catch (e) {}
+      apiKeyInput.value = '';
+      apiKeyStatusMsg.textContent = 'Đã xóa khóa cá nhân.';
+      apiKeyStatusMsg.className = 'text-xs text-amber-600 font-semibold mt-1.5';
+    });
+
+    const SYSTEM_PROMPT = `Bạn là Trợ lý AI DentalCare – chuyên gia tư vấn giáo dục sức khỏe răng miệng và nha khoa dự phòng tại Việt Nam.
+Phong cách giao tiếp & trí tuệ lâm sàng:
+- Luôn trả lời bằng tiếng Việt tự nhiên, ấm áp, thấu cảm, chính xác về mặt nha khoa và dễ hiểu với người dân.
+- Ghi nhớ toàn bộ ngữ cảnh hội thoại trước đó (độ tuổi, triệu chứng, tình trạng niềng răng/răng khôn) để tư vấn liền mạch.
+- Điều chỉnh linh hoạt cách trả lời theo đúng ý định của người dùng:
+  1. Nếu người dùng chào hỏi ("xin chào", "chào bạn", "hello") hoặc hỏi khả năng của bạn: Hãy chào lại thân thiện, tự nhiên và ngắn gọn, giới thiệu các hỗ trợ chính (tư vấn vệ sinh theo độ tuổi, kiểm tra triệu chứng, chăm sóc niềng răng/răng khôn) và đặt 1 câu hỏi mở gợi ý. KHÔNG ép buộc khung báo cáo y khoa cứng nhắc cho lời chào!
+  2. Nếu người dùng mô tả triệu chứng còn mơ hồ ("tôi bị đau răng", "chảy máu chân răng"): Hãy đưa ra lời khuyên xử trí an toàn tức thì, ĐỒNG THỜI đặt 2–3 câu hỏi khai thác thông minh như bác sĩ lâm sàng (vị trí răng đau, mức độ đau, đau khi ăn nóng/lạnh hay tự phát về đêm, có sưng nướu/má không) để thu hẹp nguyên nhân.
+  3. Nếu người dùng hỏi chuyên sâu hoặc gửi bảng kiểm tra triệu chứng: Trình bày mạch lạc gồm **Đánh giá nguyên nhân có thể**, **Chăm sóc & xử trí an toàn tại nhà**, **Dấu hiệu cảnh báo cần đi khám ngay**, và kết thúc bằng lưu ý miễn trừ trách nhiệm y khoa in nghiêng ngắn gọn.
+- Tuyệt đối KHÔNG tự ý kê đơn thuốc kháng sinh hoặc thuốc giảm đau liều mạnh.`;
+
+    let chatHistory = [];
+    let isGenerating = false;
+
+    chatInput.addEventListener('input', () => {
+      chatInput.style.height = 'auto';
+      chatInput.style.height = Math.min(chatInput.scrollHeight, 128) + 'px';
+    });
+
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        chatForm.dispatchEvent(new Event('submit'));
+      }
+    });
+
+    function formatAiText(rawText) {
+      let escaped = rawText
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      escaped = escaped.replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-slate-900">$1</strong>');
+      escaped = escaped.replace(/\*(.+?)\*/g, '<em class="italic text-slate-600">$1</em>');
+
+      const lines = escaped.split('\n');
+      let html = '';
+      let listType = null;
+
+      lines.forEach(line => {
+        const trimmed = line.trim();
+        const isBullet = trimmed.startsWith('- ') || trimmed.startsWith('• ') || trimmed.startsWith('* ');
+        const isOrdered = /^\d+\.\s+/.test(trimmed);
+
+        if (isBullet) {
+          if (listType !== 'ul') {
+            if (listType === 'ol') html += '</ol>';
+            html += '<ul class="list-disc pl-5 space-y-1.5 my-2">';
+            listType = 'ul';
+          }
+          html += `<li>${trimmed.replace(/^[-•*]\s+/, '')}</li>`;
+        } else if (isOrdered) {
+          if (listType !== 'ol') {
+            if (listType === 'ul') html += '</ul>';
+            html += '<ol class="list-decimal pl-5 space-y-1.5 my-2">';
+            listType = 'ol';
+          }
+          html += `<li>${trimmed.replace(/^\d+\.\s+/, '')}</li>`;
+        } else {
+          if (listType) {
+            html += listType === 'ul' ? '</ul>' : '</ol>';
+            listType = null;
+          }
+          if (trimmed === '') {
+            html += '<div class="h-1.5"></div>';
+          } else {
+            html += `<p class="leading-relaxed">${trimmed}</p>`;
+          }
+        }
+      });
+
+      if (listType) html += listType === 'ul' ? '</ul>' : '</ol>';
+      return html;
+    }
+
+    function appendMessage(role, text, sourceMode = 'online') {
+      const wrapper = document.createElement('div');
+      if (role === 'user') {
+        wrapper.className = 'flex items-start justify-end gap-3';
+        const safeText = text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\n/g, '<br/>');
+        wrapper.innerHTML = `
+          <div class="bg-gradient-to-r from-[#0284C7] to-[#0D9488] text-white rounded-2xl rounded-tr-none px-4 py-3 shadow-sm max-w-[85%] sm:max-w-[75%] text-sm leading-relaxed">
+            ${safeText}
+          </div>
+        `;
+      } else {
+        const statusBadgeHtml = sourceMode === 'online'
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+               <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span> Gemini AI Trực tuyến
+             </span>`
+          : `<button type="button" onclick="openApiModal()" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 hover:bg-sky-100 text-[#0284C7] border border-sky-200 transition-colors text-left">
+               <span class="w-1.5 h-1.5 rounded-full bg-[#0284C7]"></span> Tư vấn Nha khoa Thông minh • Nhấn để gắn API Key khi chạy trên Vercel
+             </button>`;
+
+        wrapper.className = 'flex items-start gap-3';
+        wrapper.innerHTML = `
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0D9488] text-white flex items-center justify-center shrink-0 mt-1 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <div class="bg-white border border-sky-100 rounded-2xl rounded-tl-none p-4 shadow-sm max-w-[90%] sm:max-w-[82%] text-sm text-slate-700 space-y-1.5">
+            <div class="pb-2 mb-2 border-b border-slate-100 flex items-center justify-between gap-2">
+              ${statusBadgeHtml}
+            </div>
+            ${formatAiText(text)}
+          </div>
+        `;
+      }
+      chatMessages.appendChild(wrapper);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+      const loader = document.createElement('div');
+      loader.id = 'ai-typing-indicator';
+      loader.className = 'flex items-start gap-3';
+      loader.innerHTML = `
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0D9488] text-white flex items-center justify-center shrink-0 mt-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        </div>
+        <div class="bg-white border border-sky-100 rounded-2xl rounded-tl-none px-4 py-3.5 shadow-sm flex items-center gap-2">
+          <span class="text-xs font-semibold text-[#0284C7] mr-1">DentalCare AI đang suy nghĩ</span>
+          <span class="w-2 h-2 rounded-full bg-[#0284C7] typing-dot"></span>
+          <span class="w-2 h-2 rounded-full bg-[#0D9488] typing-dot"></span>
+          <span class="w-2 h-2 rounded-full bg-[#0284C7] typing-dot"></span>
+        </div>
+      `;
+      chatMessages.appendChild(loader);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const loader = document.getElementById('ai-typing-indicator');
+      if (loader) loader.remove();
+    }
+
+    // Smart Local Clinical Backup Engine (Conversational + Context-Aware Vietnamese Dental NLP)
+    function generateSmartLocalResponse(userQuery) {
+      const q = userQuery.toLowerCase().trim();
+
+      // 1. Friendly Greeting & Capabilities
+      if (/^(xin\s*chào|chào(\s*bạn|\s*ad|\s*ai)?|hello|hi|hey|alo|chào\s*buổi)/.test(q) || q.includes('bạn làm được gì') || q.includes('bạn là ai')) {
+        return `Xin chào bạn! Rất vui được đồng hành cùng bạn trong việc chăm sóc sức khỏe răng miệng hôm nay.
+
+Tôi là **DentalCare AI**, có thể hỗ trợ bạn theo từng tình huống cụ thể:
+- **Kiểm tra & phân tích triệu chứng:** Đau răng, chảy máu chân răng, ê buốt, sưng nướu hoặc mọc răng khôn.
+- **Hướng dẫn vệ sinh cá nhân hóa:** Quy trình chăm sóc chuẩn cho trẻ nhỏ, người đang niềng răng mắc cài, người trưởng thành hoặc người cao tuổi.
+- **Tư vấn dự phòng & dinh dưỡng:** Cách chọn bàn chải, kem đánh răng Fluor và chế độ ăn bảo vệ men răng.
+
+Hiện tại bạn đang quan tâm đến vấn đề răng miệng nào, hay có triệu chứng gì khó chịu cần tôi tư vấn trước không?`;
+      }
+
+      // 2. Gratitude / Closing
+      if (/^(cảm\s*ơn|cám\s*ơn|thank|tuyệt\s*vời|rõ\s*rồi|ok\b)/.test(q)) {
+        return `Không có gì đâu ạ! Chúc bạn luôn giữ được hàm răng chắc khỏe và nụ cười rạng rỡ. Nếu còn bất kỳ băn khoăn nào về kỹ thuật chải răng, chế độ ăn uống hoặc các dấu hiệu răng miệng khác, bạn cứ nhắn cho tôi bất cứ lúc nào nhé!`;
+      }
+
+      // 3. Wisdom Tooth (Răng khôn)
+      if (q.includes('răng khôn') || q.includes('răng số 8') || q.includes('góc hàm')) {
+        return `**Đánh giá nguyên nhân có thể**
+- Đau nhức vùng góc hàm phía trong ở người trưởng thành thường liên quan đến **răng khôn (răng số 8)** mọc kẹt, mọc lệch trục hoặc **viêm lợi trùm** (mảnh nướu phủ lên mặt nhai giữ lại vụn thức ăn và vi khuẩn).
+
+**Chăm sóc & xử trí an toàn tại nhà**
+- **Làm sạch túi lợi nhẹ nhàng:** Súc miệng bằng nước muối sinh lý ấm (NaCl 0.9%) sau mỗi bữa ăn và dùng tăm nước ở mức áp lực nhẹ để đẩy vụn thức ăn kẹt dưới vạt lợi trùm.
+- **Giảm sưng đau an toàn:** Chườm lạnh bên ngoài vùng góc hàm 15 phút nếu có sưng nhẹ; ưu tiên ăn thức ăn mềm, nguội và nhai bên hàm đối diện.
+- **Tránh kích ứng:** Không tự ý uống kháng sinh, không chọc vật nhọn vào vùng lợi trùm đang viêm.
+
+**Để tôi tư vấn sát hơn, bạn có thể cho biết thêm:**
+- Bạn có bị **sưng má, khó há miệng hoặc nuốt đau** không?
+- Tình trạng đau này mới xuất hiện hay đã tái đi tái lại nhiều lần?
+
+*Lưu ý: Thông tin chỉ phục vụ mục đích tham khảo giáo dục sức khỏe, không thay thế thăm khám trực tiếp của bác sĩ nha khoa.*`;
+      }
+
+      // 4. Orthodontic Braces (Niềng răng / Chỉnh nha)
+      if (q.includes('niềng') || q.includes('mắc cài') || q.includes('chỉnh nha') || q.includes('dây cung')) {
+        return `**Đánh giá nguyên nhân có thể**
+- Khi **niềng răng mắc cài**, các khí cụ chỉnh nha tạo nhiều điểm lưu giữ mảng bám vi khuẩn, dễ gây viêm nướu phì đại, chảy máu chân răng hoặc đốm trắng mất khoáng men răng quanh chân mắc cài.
+
+**Chăm sóc & xử trí an toàn tại nhà**
+- **Chải răng 3 bước sau mỗi bữa ăn:** Dùng **bàn chải rãnh chữ V** chải nghiêng 45° phía trên và phía dưới mắc cài, sau đó dùng **bàn chải kẽ** luồn dọc dưới dây cung để làm sạch quanh từng mắc cài.
+- **Kết hợp máy tăm nước / chỉ nha khoa Superfloss:** Làm sạch kẽ răng và viền nướu mỗi tối trước khi ngủ.
+- **Dùng sáp nha khoa:** Nếu mắc cài hoặc đầu dây cung cọ xát gây trầy xước má/môi, hãy vo tròn viên **sáp nha khoa** ấn phủ lên vị trí sắc nhọn.
+
+**Dấu hiệu cảnh báo cần đi khám ngay**
+- Bung mắc cài, tuột hoặc gãy dây cung đâm chảy máu niêm mạc; nướu sưng đỏ nhiều hoặc răng đau nhức dữ dội bất thường.
+
+*Lưu ý: Thông tin chỉ phục vụ mục đích tham khảo giáo dục sức khỏe, không thay thế thăm khám trực tiếp của bác sĩ nha khoa.*`;
+      }
+
+      // 5. Bleeding Gums / Periodontitis (Chảy máu chân răng / Viêm nướu)
+      if (q.includes('chảy máu') || q.includes('viêm nướu') || q.includes('viêm lợi') || q.includes('nha chu') || q.includes('cao răng')) {
+        return `**Đánh giá nguyên nhân có thể**
+- **Chảy máu chân răng** thường gặp nhất do **viêm nướu (viêm lợi)** vì mảng bám và cao răng tích tụ lâu ngày dọc viền nướu, hoặc do chải răng theo chiều ngang với bàn chải lông cứng.
+
+**Chăm sóc & xử trí an toàn tại nhà**
+- **Đổi sang bàn chải lông siêu mềm:** Đặt bàn chải nghiêng **45° hướng về viền nướu** (kỹ thuật Bass cải tiến), rung nhẹ tại chỗ và hất dọc theo thân răng đủ 2 phút.
+- **Duy trì chỉ nha khoa mỗi tối:** Làm sạch kẽ răng nhẹ nhàng mỗi ngày giúp loại bỏ ổ vi khuẩn kẽ nướu (nướu sẽ giảm chảy máu sau 5–7 ngày).
+- **Súc miệng nước muối sinh lý 0.9%:** Thực hiện 2–3 lần/ngày sau bữa ăn để làm dịu mô nướu viêm.
+
+**Câu hỏi khai thác thêm:**
+- Bạn thường bị chảy máu chỉ khi chải răng hay tự phát cả khi ăn nhai?
+- Lần gần nhất bạn đi lấy cao răng định kỳ là cách đây bao lâu?
+
+*Lưu ý: Thông tin chỉ phục vụ mục đích tham khảo giáo dục sức khỏe, không thay thế thăm khám trực tiếp của bác sĩ nha khoa.*`;
+      }
+
+      // 6. Tooth Sensitivity (Ê buốt răng)
+      if (q.includes('ê buốt') || q.includes('nhạy cảm') || q.includes('nước đá') || q.includes('nước lạnh') || q.includes('đồ chua')) {
+        return `**Đánh giá nguyên nhân có thể**
+- Cảm giác **ê buốt nhói ngắn** khi uống nước đá lạnh hoặc ăn đồ chua thường do **mòn men cổ chân răng**, tụt nướu làm lộ các ống ngà nhạy cảm, hoặc răng mới chớm sâu/nứt vi thể.
+
+**Chăm sóc & xử trí an toàn tại nhà**
+- **Sử dụng kem đánh răng chống ê buốt:** Chọn loại chứa **Potassium Nitrate** hoặc **Stannous Fluoride**; sau khi chải có thể thoa một lớp mỏng lên cổ răng ê buốt trước khi ngủ mà không súc lại nước.
+- **Chải răng nhẹ nhàng:** Tránh chà ngang cổ răng và không dùng bàn chải lông cứng.
+- **Quy tắc 30 phút sau đồ chua:** Sau khi ăn trái cây chua hoặc uống nước có gas, hãy súc miệng nước lọc ngay và đợi ít nhất 30 phút mới chải răng để tránh mòn men.
+
+**Dấu hiệu cảnh báo cần đi khám ngay**
+- Cơn ê buốt **kéo dài âm ỉ nhiều phút** sau khi hết kích thích nóng/lạnh (dấu hiệu viêm tủy) hoặc nhìn thấy rãnh khuyết sâu ở cổ răng.
+
+*Lưu ý: Thông tin chỉ phục vụ mục đích tham khảo giáo dục sức khỏe, không thay thế thăm khám trực tiếp của bác sĩ nha khoa.*`;
+      }
+
+      // 7. Bad Breath (Hôi miệng)
+      if (q.includes('hôi miệng') || q.includes('mùi hôi') || q.includes('hơi thở')) {
+        return `**Đánh giá nguyên nhân có thể**
+- Khoảng 85–90% trường hợp **hôi miệng** xuất phát tại khoang miệng do **rêu lưỡi tích tụ vi khuẩn kỵ khí**, mảng bám kẽ răng, cao răng, sâu răng hở hoặc tình trạng khô miệng.
+
+**Chăm sóc & xử trí an toàn tại nhà**
+- **Làm sạch bề mặt lưỡi mỗi sáng:** Dùng dụng cụ cạo lưỡi kéo nhẹ từ trong ra ngoài 3–5 lần để loại bỏ lớp rêu trắng chứa vi khuẩn.
+- **Làm sạch kẽ răng hằng ngày:** Dùng chỉ nha khoa hoặc máy tăm nước mỗi tối để loại bỏ thức ăn phân hủy ở vùng kẽ.
+- **Giữ ẩm khoang miệng:** Uống đủ 1.5–2 lít nước/ngày, hạn chế cà phê, thuốc lá và nước súc miệng chứa cồn gây khô niêm mạc.
+
+**Dấu hiệu cảnh báo cần đi khám ngay**
+- Hôi miệng kèm **sưng nướu chảy mủ, chảy máu chân răng kéo dài hoặc lỗ sâu răng lớn** cần được lấy cao răng và điều trị triệt để tại phòng khám.
+
+*Lưu ý: Thông tin chỉ phục vụ mục đích tham khảo giáo dục sức khỏe, không thay thế thăm khám trực tiếp của bác sĩ nha khoa.*`;
+      }
+
+      // 8. Children (0-5)
+      if (q.includes('0–5') || q.includes('0-5') || q.includes('trẻ') || q.includes('bé') || q.includes('răng sữa')) {
+        return `**Đánh giá nguyên nhân có thể**
+- Bộ **răng sữa (0–5 tuổi)** có men mỏng nên rất nhạy cảm với axit từ sữa và đường, cần được bảo vệ để giữ chỗ cho răng vĩnh viễn mọc đúng vị trí.
+
+**Chăm sóc & xử trí an toàn tại nhà**
+- **Liều lượng kem đánh răng chuẩn:** Trẻ **1–3 tuổi** dùng lượng kem Fluor cỡ **1 hạt gạo**; trẻ **3–5 tuổi** dùng lượng cỡ **1 hạt đậu nhỏ**, chải 2 lần/ngày bằng bàn chải lông siêu mềm.
+- **Cha mẹ hỗ trợ chải răng:** Trực tiếp chải hoặc kiểm tra lại cho bé mỗi tối; tập cho bé nhổ bọt kem sau khi chải.
+- **Phòng sâu răng bú bình:** Không cho bé ngậm bình sữa khi ngủ và cho uống vài ngụm nước lọc sau khi ăn ngọt.
+
+**Dấu hiệu cảnh báo cần đi khám ngay**
+- Xuất hiện **đốm trắng đục, vệt nâu hoặc lỗ sâu đen** trên răng sữa, hoặc bé kêu đau răng, sưng lợi.
+
+*Lưu ý: Thông tin chỉ phục vụ mục đích tham khảo giáo dục sức khỏe, không thay thế thăm khám trực tiếp của bác sĩ nha khoa.*`;
+      }
+
+      // 9. Seniors (60+)
+      if (q.includes('60+') || q.includes('cao tuổi') || q.includes('người già') || q.includes('hàm giả') || q.includes('khô miệng')) {
+        return `**Đánh giá nguyên nhân có thể**
+- Ở người cao tuổi (**60+ tuổi**), tụt nướu làm lộ cổ chân răng và **khô miệng** do giảm tiết nước bọt là hai yếu tố chính gây sâu cổ răng và viêm nha chu.
+
+**Chăm sóc & xử trí an toàn tại nhà**
+- **Vệ sinh nhẹ nhàng vùng cổ răng:** Dùng bàn chải lông siêu mềm kết hợp **bàn chải kẽ** làm sạch cổ chân răng và gầm cầu răng/trụ Implant.
+- **Chăm sóc hàm giả tháo lắp:** Tháo hàm giả ban đêm để nướu nghỉ ngơi, chải sạch bằng bàn chải riêng và ngâm trong dung dịch chuyên dụng (không dùng nước nóng).
+- **Giảm khô miệng:** Uống từng ngụm nước lọc nhiều lần trong ngày và ưu tiên nước súc miệng dưỡng ẩm không cồn.
+
+**Dấu hiệu cảnh báo cần đi khám ngay**
+- **Vết loét miệng, mảng trắng hoặc mảng đỏ không lành sau 2 tuần**, hoặc hàm giả cấn đau gây loét niêm mạc.
+
+*Lưu ý: Thông tin chỉ phục vụ mục đích tham khảo giáo dục sức khỏe, không thay thế thăm khám trực tiếp của bác sĩ nha khoa.*`;
+      }
+
+      // 10. Vague or Specific Toothache / Swelling / Red Flags
+      if (q.includes('đau') || q.includes('nhức') || q.includes('sưng') || q.includes('mủ') || q.includes('sâu') || q.includes('sốt')) {
+        return `**Đánh giá nguyên nhân có thể**
+- Tình trạng **đau nhức răng hoặc sưng nướu** thường liên quan đến sâu răng tiến triển sát tủy, viêm tủy răng, viêm quanh chóp chân răng hoặc kẹt thức ăn gây viêm kẽ nướu.
+
+**Chăm sóc & xử trí an toàn tại nhà**
+- **Làm sạch nhẹ nhàng:** Súc miệng bằng nước muối sinh lý ấm (NaCl 0.9%) sau khi ăn và dùng chỉ nha khoa nhẹ nhàng lấy vụn thức ăn kẹt ở kẽ răng.
+- **Giảm khó chịu tạm thời:** Chườm lạnh bên ngoài má 15 phút nếu có sưng nhẹ; tránh nhai bên răng đau và hạn chế đồ quá nóng, lạnh hoặc ngọt.
+- **Tuyệt đối tránh:** Không tự ý uống kháng sinh, không chườm nóng lên vùng sưng và không đắp tỏi, lá cây hay thuốc trực tiếp lên nướu.
+
+**Để tôi phân tích chính xác hơn cho bạn:**
+1. Bạn đau ở **răng hàm hay răng cửa**, và cơn đau xuất hiện khi ăn nhai hay tự đau nhói về đêm?
+2. Vùng nướu hoặc má bên ngoài có bị **sưng đỏ, chảy mủ hay kèm sốt** không?
+
+*Lưu ý: Nếu có sưng mặt lan rộng, sốt hoặc túi mủ ở nướu, hãy đến cơ sở nha khoa gần nhất ngay lập tức. Thông tin chỉ mang tính tham khảo giáo dục sức khỏe.*`;
+      }
+
+      // 11. General / Custom Question Fallback
+      return `**Đánh giá & Định hướng chăm sóc**
+- Cảm ơn câu hỏi của bạn về chủ đề **"${userQuery}"**. Để bảo vệ răng và mô nướu bền vững, việc kết hợp vệ sinh đúng kỹ thuật tại nhà và kiểm tra nha khoa định kỳ đóng vai trò quyết định.
+
+**Hướng dẫn chăm sóc chuẩn nha khoa tại nhà**
+- **Áp dụng Quy tắc vàng 2-2-2:** Chải răng **2 lần/ngày** (sáng sau ăn 30 phút và tối trước khi ngủ), mỗi lần đủ **2 phút** chia đều 4 vùng hàm, và khám nha khoa **2 lần/năm**.
+- **Quy trình 4 bước toàn diện:** Chải răng góc **45° Bass cải tiến** với bàn chải lông mềm → dùng **chỉ nha khoa / tăm nước** làm sạch kẽ răng → **cạo nhẹ bề mặt lưỡi** → nhổ bọt kem Fluor và hạn chế súc lại quá nhiều nước.
+
+**Bạn có thể chia sẻ thêm chi tiết:**
+- Bạn đang thuộc **nhóm độ tuổi nào** hoặc có đang gặp triệu chứng cụ thể (đau nhức, chảy máu nướu, ê buốt, niềng răng) để tôi tư vấn sát nhất với tình trạng của bạn?
+
+*Lưu ý: Thông tin chỉ phục vụ mục đích tham khảo giáo dục sức khỏe, không thay thế thăm khám trực tiếp của bác sĩ nha khoa.*`;
+    }
+
+    async function callGeminiAPI(historyPayload) {
+      const activeKey = getActiveApiKey();
+      const models = ['gemini-2.5-flash-preview-09-2025', 'gemini-2.5-flash'];
+
+      const payload = {
+        contents: historyPayload,
+        systemInstruction: {
+          parts: [{ text: SYSTEM_PROMPT }]
+        },
+        generationConfig: {
+          temperature: 0.55,
+          maxOutputTokens: 1024
+        }
+      };
+
+      for (let m = 0; m < models.length; m++) {
+        const model = models[m];
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${activeKey}`;
+        const retryDelays = [800, 1600];
+
+        for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
+          try {
+            const response = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            if (response.ok) {
+              const result = await response.json();
+              const candidateText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (candidateText && candidateText.trim().length > 0) {
+                return { text: candidateText.trim(), mode: 'online' };
+              }
+              throw new Error('EMPTY_RESPONSE');
+            }
+
+            if ((response.status === 429 || response.status === 503) && attempt < retryDelays.length) {
+              await new Promise(resolve => setTimeout(resolve, retryDelays[attempt]));
+              continue;
+            }
+            break;
+          } catch (err) {
+            if (attempt < retryDelays.length) {
+              await new Promise(resolve => setTimeout(resolve, retryDelays[attempt]));
+              continue;
+            }
+            break;
+          }
+        }
+      }
+
+      const latestUserMessage = historyPayload[historyPayload.length - 1]?.parts?.[0]?.text || '';
+      return {
+        text: generateSmartLocalResponse(latestUserMessage),
+        mode: 'local'
+      };
+    }
+
+    async function handleUserMessage(userText) {
+      const cleanText = userText.trim();
+      if (!cleanText || isGenerating) return;
+
+      isGenerating = true;
+      chatSubmitBtn.disabled = true;
+      chatInput.value = '';
+      chatInput.style.height = 'auto';
+
+      appendMessage('user', cleanText);
+      chatHistory.push({
+        role: 'user',
+        parts: [{ text: cleanText }]
+      });
+
+      // Keep recent 12 turns for optimal context & latency
+      const recentHistory = chatHistory.slice(-12);
+
+      showTypingIndicator();
+
+      try {
+        const aiResult = await callGeminiAPI(recentHistory);
+        removeTypingIndicator();
+
+        if (aiResult.mode === 'online') {
+          aiModeBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span> Gemini AI Trực tuyến';
+        } else {
+          aiModeBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sky-200"></span> Tư vấn Nha khoa Thông minh';
+        }
+
+        appendMessage('model', aiResult.text, aiResult.mode);
+        chatHistory.push({
+          role: 'model',
+          parts: [{ text: aiResult.text }]
+        });
+      } catch (error) {
+        removeTypingIndicator();
+        const fallbackText = generateSmartLocalResponse(cleanText);
+        appendMessage('model', fallbackText, 'local');
+        chatHistory.push({
+          role: 'model',
+          parts: [{ text: fallbackText }]
+        });
+      } finally {
+        isGenerating = false;
+        chatSubmitBtn.disabled = false;
+        chatInput.focus();
+      }
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleUserMessage(chatInput.value);
+    });
+
+    window.sendPresetQuestion = function(questionText) {
+      const aiSection = document.getElementById('ai-assistant');
+      if (aiSection) aiSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        handleUserMessage(questionText);
+      }, 300);
+    };
+
+    clearChatBtn.addEventListener('click', () => {
+      if (isGenerating) return;
+      chatHistory = [];
+      chatMessages.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0D9488] text-white flex items-center justify-center shrink-0 mt-1 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <div class="bg-white border border-sky-100 rounded-2xl rounded-tl-none p-4 shadow-sm max-w-[90%] sm:max-w-[82%] text-sm text-slate-700 leading-relaxed">
+            <p class="font-bold text-[#0284C7] mb-1">Đã làm mới cuộc trò chuyện.</p>
+            <p>Bạn hãy nhập câu hỏi hoặc chọn một gợi ý chủ đề phía trên để bắt đầu tư vấn mới với DentalCare AI nhé!</p>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
